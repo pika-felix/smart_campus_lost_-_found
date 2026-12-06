@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Report a lost item') if kind == 'lost' else _('Report a found item') }}{% endblock %}
+{% block content %}
+<div class="card-box">
+<p class="muted">{{ _('Fill in what you know. Missing fields are skipped when matching, not counted against you.') }}</p>
+<form class="report-form" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>{{ _('Title*') }} <input name="title" required maxlength="120" value="{{ form.get('title','') }}" placeholder="{{ _('e.g. Black leather wallet') }}"></label>
+  <label>{{ _('Category*') }}
+    <select name="category" required>
+      <option value="">{{ _('Choose…') }}</option>
+      {% for k, label in CATEGORIES %}<option value="{{ k }}" {% if form.get('category')==k %}selected{% endif %}>{{ cat_label(k) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ _('Description') }} <textarea name="description" rows="3" maxlength="2000" placeholder="{{ _('Brand, size, stickers, anything distinctive') }}{% if kind=='found' %}{{ _(' (but keep one detail secret — see below)') }}{% endif %}">{{ form.get('description','') }}</textarea></label>
+  <label>{{ _('Color') }} <input name="color" maxlength="60" value="{{ form.get('color','') }}" placeholder="{{ _('e.g. navy blue') }}"></label>
+  <label>{{ _('Place') }} <input name="place" maxlength="120" list="places" value="{{ form.get('place','') }}" placeholder="{{ _('e.g. Main library, 2nd floor') }}"></label>
+  <label>{% if kind=='lost' %}{{ _('When did you lose it? (best guess)') }}{% else %}{{ _('When did you find it?') }}{% endif %}
+    <input type="datetime-local" name="event_time" value="{{ form.get('event_time','') }}"></label>
+  <label>{{ _('Photo (optional)') }} <input type="file" name="photo" accept="image/*"></label>
+  {% if kind == 'found' %}
+  <label class="secret">{{ _('Hidden detail (never shown publicly)') }}
+    <textarea name="hidden_detail" rows="2" maxlength="500" placeholder="{{ _("Something only the owner would know, e.g. 'a library card for J. Tanaka inside' or 'cracked bottom-left corner'") }}">{{ form.get('hidden_detail','') }}</textarea>
+    <small>{{ _('People claiming the item must describe this. You review their answer before your contact is shared.') }}</small>
+  </label>
+  {% endif %}
+  <label>{{ _('Your contact* (private)') }} <input name="contact" required maxlength="200" value="{{ form.get('contact','') }}" placeholder="{{ _('email or chat handle') }}">
+    <small>{% if kind=='found' %}{{ _('Only shared after you approve a claim.') }}{% else %}{{ _('Only shared after a finder approves your claim.') }}{% endif %}</small></label>
+  <button class="btn red">{{ _('Post report') }}</button>
+</form>
+</div>
+<datalist id="places">
+  {% for p in ['Main library','Student union','Cafeteria','Lecture hall A','Lecture hall B','Engineering building','Science building','Gym','Sports field','Dormitory','Bus stop','Parking lot'] %}<option value="{{ _(p) }}">{% endfor %}
+</datalist>
+{% endblock %}

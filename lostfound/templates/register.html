@@ -1,0 +1,18 @@
+{% extends 'auth_base.html' %}
+{% block title %}{{ _('Sign up') }}{% endblock %}
+{% block content %}
+<form method="post" class="auth-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="field plain"><input name="student_number" inputmode="numeric" autocomplete="username" placeholder="{{ _('Student number*') }}" value="{{ form.get('student_number','') }}" required></label>
+  <label class="field plain"><input name="name" autocomplete="name" placeholder="{{ _('Name*') }}" value="{{ form.get('name','') }}" required maxlength="60"></label>
+  <label class="field plain"><input name="department" placeholder="{{ _('Department (optional)') }}" value="{{ form.get('department','') }}" maxlength="80"></label>
+  <label class="field plain"><input name="contact" placeholder="{{ _('Contact email or chat ID (optional, private)') }}" value="{{ form.get('contact','') }}" maxlength="200"></label>
+  <label class="field plain"><input name="password" type="password" autocomplete="new-password" placeholder="{{ _('New password (8+ characters)*') }}" required minlength="8"></label>
+  <label class="field plain"><input name="password2" type="password" autocomplete="new-password" placeholder="{{ _('Confirm password*') }}" required minlength="8"></label>
+  <button class="btn-primary">{{ _('Create account') }}</button>
+</form>
+<ul class="auth-notes">
+  <li>{{ _('Choose a new password just for this site, not your portal password.') }}</li>
+  <li>{{ _('Already registered?') }} <a href="{{ url_for('auth.login') }}">{{ _('Log in') }}</a></li>
+</ul>
+{% endblock %}

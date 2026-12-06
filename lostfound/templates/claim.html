@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Claim: {title}', title=r.title) }}{% endblock %}
+{% block content %}
+<div class="card-box">
+{% if has_question %}
+<p>{{ _('The finder recorded a hidden detail about this item that isn’t shown publicly. Describe something only the owner would know: what’s inside, a mark, a name, a sticker. The finder compares your answer and decides.') }}</p>
+{% else %}
+<p>{{ _('Describe your item in a way that proves it’s yours (contents, marks, names). The finder reviews it before anyone’s contact is shared.') }}</p>
+{% endif %}
+<form class="report-form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="lost_id" value="{{ form.get('lost_id','') }}">
+  <label>{{ _('Your proof*') }} <textarea name="answer" rows="4" required maxlength="2000">{{ form.get('answer','') }}</textarea></label>
+  <label>{{ _('Your contact* (shared with the finder only if approved)') }} <input name="contact" required maxlength="200" value="{{ form.get('contact','') }}"></label>
+  <button class="btn red">{{ _('Send claim') }}</button>
+</form>
+</div>
+{% endblock %}

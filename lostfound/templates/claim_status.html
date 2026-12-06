@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Claim status') }}{% endblock %}
+{% block content %}
+<div class="card-box">
+<h2 class="section-title">{{ _('Your claim for') }} “<a href="{{ url_for('main.report', report_id=r.id) }}">{{ r.title }}</a>”</h2>
+{% if c.status == 'pending' %}
+  <div class="flash">{{ _('Waiting for the finder to review your answer.') }}</div>
+{% elif c.status == 'approved' %}
+  <div class="flash success">{{ _('Approved! Contact the finder:') }} <strong>{{ finder_contact }}</strong></div>
+{% else %}
+  <div class="flash error">{{ _('The finder didn’t think this matched. If you believe it’s yours, try again with more specific details.') }}</div>
+{% endif %}
+<p><em>{{ _('You wrote:') }}</em> {{ c.answer }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% from '_icons.html' import icon %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ _('Home') }}{% endblock %} · {{ SITE_NAME }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="app">
+{% set ep = request.endpoint %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('main.home') }}">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="brand-mark">
+    <span>LOST<b>&amp;</b>FOUND</span>
+  </a>
+  <details class="menu" open>
+    <summary>{{ _('Menu') }}</summary>
+    <nav>
+      <a href="{{ url_for('main.home') }}" class="{{ 'active' if ep == 'main.home' }}">{{ _('My page') }}</a>
+      <a href="{{ url_for('main.browse') }}" class="{{ 'active' if ep == 'main.browse' }}">{{ _('Browse reports') }}</a>
+      <a href="{{ url_for('main.new_report', kind='lost') }}" class="{{ 'active' if ep == 'main.new_report' and request.view_args.kind == 'lost' }}">{{ _('Report lost item') }}</a>
+      <a href="{{ url_for('main.new_report', kind='found') }}" class="{{ 'active' if ep == 'main.new_report' and request.view_args.kind == 'found' }}">{{ _('Report found item') }}</a>
+      <a href="{{ url_for('main.my_reports') }}" class="{{ 'active' if ep == 'main.my_reports' }}">{{ _('My reports') }}</a>
+      <a href="{{ url_for('main.my_claims') }}" class="{{ 'active' if ep == 'main.my_claims' }}">{{ _('My claims') }}</a>
+      {% if g.user.is_admin %}<a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if ep and ep.startswith('admin.') }}">{{ _('Admin') }}</a>{% endif %}
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button>{{ _('Log out') }}</button>
+      </form>
+    </nav>
+  </details>
+  <div class="lang-switch">
+  <a href="{{ url_for('ktran.set_lang', code='en', next=request.full_path) }}" class="{{ 'on' if lang == 'en' }}" lang="en">EN</a>
+  <a href="{{ url_for('ktran.set_lang', code='ko', next=request.full_path) }}" class="{{ 'on' if lang == 'ko' }}" lang="ko">한국어</a>
+</div>
+</aside>
+<script>
+  // Start with the menu collapsed on phones; it is always open on desktop.
+  (function () {
+    var m = document.querySelector('.menu');
+    var mq = window.matchMedia('(max-width: 900px)');
+    function sync() { if (mq.matches) m.removeAttribute('open'); else m.setAttribute('open', ''); }
+    sync(); mq.addEventListener('change', sync);
+  })();
+</script>
+<div class="page">
+  {% block hero %}{% from '_hero.html' import hero with context %}{{ hero('hero-sm', self.title()) }}{% endblock %}
+  <main>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>{{ SITE_NAME }} · {{ _('open-source student project · contact details are shared only after a finder approves a claim') }}</footer>
+</div>
+<script>
+  // Banner slideshow: fade to the next picture every 5 seconds.
+  (function () {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var slides = hero.querySelectorAll('.slide'), dots = hero.querySelectorAll('.slide-dots span');
+    if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    setInterval(function () {
+      slides[i].classList.remove('on'); if (dots[i]) dots[i].classList.remove('on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
+    }, 5000);
+  })();
+</script>
+</body>
+</html>

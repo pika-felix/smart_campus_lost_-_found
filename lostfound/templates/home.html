@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}{{ _('My page') }}{% endblock %}
+{% block hero %}{% from '_hero.html' import hero with context %}{{ hero() }}{% endblock %}
+{% block content %}
+<div class="dash">
+  <section class="profile">
+    <div class="profile-top">
+      <div class="who">
+        <div class="avatar">{{ g.user.name[:1] }}</div>
+        <p class="dept">{{ g.user.department or _('Student') }}</p>
+        <p class="name">{{ g.user.name }}({{ g.user.student_number }})</p>
+      </div>
+      <dl class="stats">
+        <div><dt>{{ _('Open lost') }}</dt><dd>{{ stats[0] }}</dd></div>
+        <div><dt>{{ _('Open found') }}</dt><dd>{{ stats[1] }}</dd></div>
+        <div><dt>{{ _('To review') }}</dt><dd class="{{ 'hot' if stats[2] }}">{{ stats[2] }}</dd></div>
+      </dl>
+    </div>
+    <nav class="quick">
+      <a href="{{ url_for('main.new_report', kind='lost') }}">{{ _('Report lost') }}</a>
+      <a href="{{ url_for('main.new_report', kind='found') }}">{{ _('Report found') }}</a>
+      <a href="{{ url_for('main.my_reports') }}">{{ _('My reports') }}</a>
+      <a href="{{ url_for('main.my_claims') }}">{{ _('My claims') }}</a>
+    </nav>
+  </section>
+
+  <section class="panel">
+    <header class="panel-head"><h2>{{ _('Latest reports') }}</h2><a href="{{ url_for('main.browse') }}" aria-label="{{ _('See all') }}">{{ icon('plus', 22) }}</a></header>
+    <ul class="schedule">
+      {% for r in latest %}
+      <li>
+        <span class="date">{{ (r.event_time or r.created_at)[:10].replace('-', '.') }} · {{ _('LOST') if r.kind == 'lost' else _('FOUND') }}</span>
+        <a href="{{ url_for('main.report', report_id=r.id) }}">{{ r.title }}{% if r.place %} — {{ r.place }}{% endif %}</a>
+      </li>
+      {% else %}<li class="muted">{{ _('No reports yet.') }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <aside class="ranked">
+    <h3>{{ _('Most reported') }}</h3>
+    <ol>
+      {% for p in popular %}
+      <li><a href="{{ url_for('main.browse', category=p.category) }}"><span class="num {{ 'top' if loop.index <= 2 }}">{{ loop.index }}</span>{{ cat_label(p.category) }} <em>{{ p.n }}</em></a></li>
+      {% endfor %}
+    </ol>
+  </aside>
+</div>
+
+{% if best %}
+<section class="best">
+  <h2>{{ _('Possible matches for your lost items') }}</h2>
+  <div class="best-grid">
+  {% for lost, m in best %}
+    <div class="best-card">
+      <p class="muted">{{ _('Your report') }}</p>
+      <a href="{{ url_for('main.report', report_id=lost.id) }}"><strong>{{ lost.title }}</strong></a>
+      {% if m %}
+        <div class="best-match">
+          <div class="score" style="--s: {{ m[1].score }}">{{ m[1].score }}</div>
+          <div><a href="{{ url_for('main.report', report_id=m[0].id) }}">{{ m[0].title }}</a>
+          <p class="reasons">{{ m[1].reasons[:2] | map('reason') | join('; ') }}</p></div>
+        </div>
+      {% else %}<p class="muted">{{ _("No likely match yet — we'll keep checking new found reports.") }}</p>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<nav class="tiles">
+  {% for k in ['electronics','wallet','id','keys','bag','clothing','books','bottle'] %}
+  <a href="{{ url_for('main.browse', category=k) }}"><span class="tile-ico">{{ icon(k, 36) }}</span>{{ cat_label(k) }}</a>
+  {% endfor %}
+</nav>
+{% endblock %}

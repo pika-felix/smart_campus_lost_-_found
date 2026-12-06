@@ -1,0 +1,10 @@
+<a class="card" href="{{ url_for('main.report', report_id=r.id) }}">
+  {% if r.photo %}<img src="{{ url_for('main.uploaded_photo', name=r.photo) }}" alt="">{% endif %}
+  <div>
+    <span class="tag {{ r.kind }}">{{ word(r.kind) }}</span>
+    <span class="tag status-{{ r.status }}">{{ word(r.status) }}</span>
+    <h3>{{ r.title }}</h3>
+    <p class="meta">{{ cat_label(r.category) }}{% if r.color %} · {{ r.color }}{% endif %}{% if r.place %} · {{ r.place }}{% endif %}</p>
+    {% if r.event_time %}<p class="meta">{{ r.event_time.replace('T', ' ') }}</p>{% endif %}
+  </div>
+</a>

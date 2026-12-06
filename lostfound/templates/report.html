@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ r.title }}{% endblock %}
+{% block content %}
+{% include '_detail.html' %}
+<div class="actions">
+{% if own %}
+  <a class="btn red" href="{{ url_for('main.manage', report_id=r.id) }}">{{ _('Manage this report') }}</a>
+{% elif r.kind == 'found' and my_claim %}
+  <a class="btn" href="{{ url_for('main.claim_status', claim_id=my_claim.id) }}">{{ _('Your claim: {status}', status=word(my_claim.status)) }}</a>
+{% elif r.kind == 'found' and r.status == 'open' %}
+  <a class="btn red" href="{{ url_for('main.claim', report_id=r.id) }}">{{ _('This is mine — claim it') }}</a>
+{% endif %}
+</div>
+{% include '_matches.html' %}
+{% endblock %}

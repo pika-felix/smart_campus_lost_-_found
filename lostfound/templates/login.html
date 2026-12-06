@@ -1,0 +1,22 @@
+{% extends 'auth_base.html' %}
+{% block title %}{{ _('Login') }}{% endblock %}
+{% block content %}
+<form method="post" class="auth-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="field">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    <input name="student_number" autocapitalize="none" autocorrect="off" autocomplete="username" placeholder="{{ _('Student number') }}" value="{{ student_no }}" required autofocus>
+  </label>
+  <label class="field">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <input name="password" type="password" autocomplete="current-password" placeholder="{{ _('Password') }}" required>
+  </label>
+  <label class="check"><input type="checkbox" name="remember" value="1"> {{ _('Remember me') }}</label>
+  <button class="btn-primary">{{ _('Login') }}</button>
+</form>
+<ul class="auth-notes">
+  <li>{{ _('ID: your student number') }}</li>
+  <li>{{ _("Password: the password you chose for this service when you signed up. It is separate from the university portal, so please don't reuse your portal password.") }}</li>
+  <li>{{ _('No account yet?') }} <a href="{{ url_for('auth.register') }}">{{ _('Create one') }}</a></li>
+</ul>
+{% endblock %}

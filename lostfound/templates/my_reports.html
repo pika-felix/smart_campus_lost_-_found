@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('My reports') }}{% endblock %}
+{% block content %}
+{% if not reports %}
+  <p class="muted">{{ _("You haven't posted anything yet.") }} <a href="{{ url_for('main.new_report', kind='lost') }}">{{ _('Report a lost item') }}</a> {{ _('or') }} <a href="{{ url_for('main.new_report', kind='found') }}">{{ _('a found item') }}</a>.</p>
+{% else %}
+<table class="table">
+  <thead><tr><th>{{ _('Type') }}</th><th>{{ _('Item') }}</th><th>{{ _('Status') }}</th><th>{{ _('Claims') }}</th><th></th></tr></thead>
+  <tbody>
+  {% for r in reports %}
+    <tr>
+      <td><span class="tag {{ r.kind }}">{{ word(r.kind) }}</span></td>
+      <td><a href="{{ url_for('main.report', report_id=r.id) }}">{{ r.title }}</a><br><span class="meta">{{ r.created_at[:10] }}</span></td>
+      <td><span class="tag status-{{ r.status }}">{{ word(r.status) }}</span></td>
+      <td>{% if r.kind == 'found' %}{% if r.pending %}<strong class="hot">{{ _('{n} pending', n=r.pending) }}</strong>{% else %}—{% endif %}{% endif %}</td>
+      <td><a class="btn small" href="{{ url_for('main.manage', report_id=r.id) }}">{{ _('Manage') }}</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

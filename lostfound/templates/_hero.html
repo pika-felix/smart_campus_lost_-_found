@@ -1,0 +1,13 @@
+{# Banner with a fading slideshow when there are 2+ pictures in static/slides/.
+   Usage: {% from '_hero.html' import hero with context %}{{ hero('hero-sm', title) }} #}
+{% macro hero(size='', title='') %}
+<div class="hero {{ size }}">
+  {% for img in HERO_SLIDES %}
+  <div class="slide{{ ' on' if loop.first }}" style="background-image: url('{{ url_for('static', filename=img) }}')"></div>
+  {% endfor %}
+  {% if title %}<div class="hero-title">{{ title }}</div>{% endif %}
+  {% if HERO_SLIDES|length > 1 %}
+  <div class="slide-dots" aria-hidden="true">{% for img in HERO_SLIDES %}<span class="{{ 'on' if loop.first }}"></span>{% endfor %}</div>
+  {% endif %}
+</div>
+{% endmacro %}

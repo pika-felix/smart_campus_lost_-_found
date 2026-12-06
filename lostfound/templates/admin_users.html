@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Users') }} · {{ _('Admin') }}{% endblock %}
+{% block content %}
+<nav class="admin-tabs">
+  <a href="{{ url_for('admin.dashboard') }}">{{ _('Reports') }}</a>
+  <a href="{{ url_for('admin.users') }}" class="on">{{ _('Users') }}</a>
+</nav>
+<table class="table">
+  <thead><tr><th>{{ _('Student number') }}</th><th>{{ _('Name') }}</th><th>{{ _('Department') }}</th><th>{{ _('Reports') }}</th><th>{{ _('Joined') }}</th><th>{{ _('Role') }}</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.student_number }}</td>
+      <td>{{ u.name }}</td>
+      <td class="meta">{{ u.department or '—' }}</td>
+      <td>{{ u.n_reports }}</td>
+      <td class="meta">{{ u.created_at[:10] }}</td>
+      <td>
+        <form method="post" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="user_id" value="{{ u.id }}">
+          {% if u.is_admin %}
+            <span class="tag status-open">{{ _('admin') }}</span>
+            {% if u.id != g.user.id %}<button class="btn small" name="action" value="revoke">{{ _('Remove admin') }}</button>{% endif %}
+          {% else %}
+            <span class="tag">{{ _('student') }}</span>
+            <button class="btn small" name="action" value="grant">{{ _('Make admin') }}</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

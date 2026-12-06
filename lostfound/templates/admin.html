@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Admin dashboard') }}{% endblock %}
+{% block content %}
+<nav class="admin-tabs">
+  <a href="{{ url_for('admin.dashboard') }}" class="on">{{ _('Reports') }}</a>
+  <a href="{{ url_for('admin.users') }}">{{ _('Users') }}</a>
+</nav>
+<dl class="admin-stats">
+  <div><dt>{{ _('Users') }}</dt><dd>{{ stats[0] }}</dd></div>
+  <div><dt>{{ _('Open reports') }}</dt><dd>{{ stats[1] }}</dd></div>
+  <div><dt>{{ _('Pending claims') }}</dt><dd class="{{ 'hot' if stats[2] }}">{{ stats[2] }}</dd></div>
+  <div><dt>{{ _('Returned') }}</dt><dd>{{ stats[3] }}</dd></div>
+</dl>
+<p class="muted">{{ _("Admins can change any report's status and delete spam. Contact details stay hidden here; open a report's Manage page only when you need to resolve a dispute.") }}</p>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="{{ _('Search reports') }}">
+  <select name="kind">
+    <option value="">{{ _('Lost & found') }}</option>
+    <option value="lost" {% if kind=='lost' %}selected{% endif %}>{{ _('Lost') }}</option>
+    <option value="found" {% if kind=='found' %}selected{% endif %}>{{ _('Found') }}</option>
+  </select>
+  <select name="status">
+    <option value="">{{ _('Any status') }}</option>
+    {% for s in STATUSES %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ word(s) }}</option>{% endfor %}
+  </select>
+  <button class="btn red">{{ _('Filter') }}</button>
+</form>
+{% if not reports %}<p class="muted">{{ _('No reports.') }}</p>{% else %}
+<table class="table admin-table">
+  <thead><tr><th>#</th><th>{{ _('Type') }}</th><th>{{ _('Item') }}</th><th>{{ _('Owner') }}</th><th>{{ _('Status') }}</th><th>{{ _('Actions') }}</th></tr></thead>
+  <tbody>
+  {% for r in reports %}
+    <tr>
+      <td class="meta">{{ r.id }}</td>
+      <td><span class="tag {{ r.kind }}">{{ word(r.kind) }}</span></td>
+      <td><a href="{{ url_for('main.report', report_id=r.id) }}">{{ r.title }}</a><br>
+          <span class="meta">{{ cat_label(r.category) }} · {{ r.created_at[:10] }}{% if r.pending %} · <strong class="hot">{{ _('{n} pending', n=r.pending) }}</strong>{% endif %}</span></td>
+      <td>{{ r.owner_name or '—' }}<br><span class="meta">{{ r.owner_sn or '' }}</span></td>
+      <td>
+        <form method="post" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="report_id" value="{{ r.id }}">
+          <input type="hidden" name="action" value="status">
+          <select name="status" onchange="this.form.submit()" aria-label="{{ _('Status') }}">
+            {% for s in STATUSES %}<option value="{{ s }}" {% if r.status==s %}selected{% endif %}>{{ word(s) }}</option>{% endfor %}
+          </select>
+        </form>
+      </td>
+      <td><div class="admin-actions">
+        <a class="btn small" href="{{ url_for('main.manage', report_id=r.id) }}">{{ _('Manage') }}</a>
+        <form method="post" onsubmit="return confirm('{{ _('Delete this report permanently?') }}')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="report_id" value="{{ r.id }}">
+          <button class="btn small danger" name="action" value="delete">{{ _('Delete') }}</button>
+        </form>
+      </div></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

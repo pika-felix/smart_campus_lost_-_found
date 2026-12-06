@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Manage: {title}', title=r.title) }}{% endblock %}
+{% block content %}
+{% include '_detail.html' %}
+<section class="private">
+  {% if not own %}<div class="flash">{{ _('You are viewing this report as an admin.') }}</div>{% endif %}
+  <h2 class="section-title">{{ _('Only you can see this') if own else _('Only you and admins can see this') }}</h2>
+  <p>{{ _('Your contact') if own else _('Contact') }}: <strong>{{ r.contact }}</strong></p>
+  {% if r.kind == 'found' %}<p>{{ _('Hidden detail') }}: <strong>{{ r.hidden_detail or _('(none set)') }}</strong></p>{% endif %}
+  <form method="post" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="status">
+    <label>{{ _('Status') }}
+      <select name="status">{% for s in STATUSES %}<option value="{{ s }}" {% if r.status==s %}selected{% endif %}>{{ word(s)|capitalize }}</option>{% endfor %}</select>
+    </label>
+    <button class="btn red">{{ _('Update') }}</button>
+  </form>
+</section>
+
+{% if r.kind == 'found' %}
+<section class="block">
+  <h2 class="section-title">{{ _('Claims ({n})', n=claims|length) }}</h2>
+  {% if not claims %}<p class="muted">{{ _('No one has claimed this item yet.') }}</p>{% endif %}
+  {% for c in claims %}
+  <div class="claim claim-{{ c.status }}">
+    <p class="meta">{{ c.created_at }} · <strong>{{ word(c.status) }}</strong>{% if c.lost_id %} · {{ _('linked to') }} <a href="{{ url_for('main.report', report_id=c.lost_id) }}">{{ _('lost report #{id}', id=c.lost_id) }}</a>{% endif %}</p>
+    <p><em>{{ _('Their answer:') }}</em> {{ c.answer }}</p>
+    {% if r.hidden_detail %}<p class="muted"><em>{{ _('Your hidden detail:') }}</em> {{ r.hidden_detail }}</p>{% endif %}
+    {% if c.status == 'approved' %}
+      <p>{{ _('Claimant') }}: <strong>{{ c.claimant_name or _('unknown') }}{% if c.student_number %} ({{ c.student_number }}){% endif %}</strong> · {{ _('contact') }} <strong>{{ c.contact }}</strong></p>
+    {% elif c.status == 'pending' and own %}
+      <form method="post" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="claim_id" value="{{ c.id }}">
+        <button class="btn red" name="action" value="approve">{{ _('Approve & share contacts') }}</button>
+        <button class="btn" name="action" value="reject">{{ _('Reject') }}</button>
+      </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% include '_matches.html' %}
+{% endblock %}

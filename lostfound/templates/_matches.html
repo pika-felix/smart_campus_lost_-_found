@@ -1,0 +1,22 @@
+<section class="block">
+  <h2 class="section-title">{% if r.kind == 'lost' %}{{ _('Found items that may be yours') }}{% else %}{{ _('Lost reports that may match') }}{% endif %}</h2>
+  {% if not matches %}
+    <p class="muted">{{ _('No likely matches yet. New reports are compared automatically, so check back later.') }}</p>
+  {% else %}
+  <ol class="matches">
+    {% for m, res in matches %}
+    <li>
+      <div class="score" style="--s: {{ res.score }}">{{ res.score }}</div>
+      <div>
+        <a href="{{ url_for('main.report', report_id=m.id) }}"><strong>{{ m.title }}</strong></a>
+        <span class="meta">{{ m.place or _('place unknown') }}{% if m.event_time %} · {{ m.event_time.replace('T',' ') }}{% endif %}</span>
+        <p class="reasons">{{ res.reasons[:4] | map('reason') | join('; ') }}</p>
+        {% if r.kind == 'lost' and m.kind == 'found' and r.user_id == g.user.id and m.user_id != g.user.id %}
+          <a class="small" href="{{ url_for('main.claim', report_id=m.id, lost_id=r.id) }}">{{ _('This is mine — claim it') }}</a>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>

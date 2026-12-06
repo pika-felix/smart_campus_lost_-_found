@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9dcc0"/><stop offset=".7" stop-color="#f3ead6"/><stop offset="1" stop-color="#f6f0e2"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a66"/><stop offset="1" stop-color="#1b2547"/>
+    </linearGradient>
+    <pattern id="win" width="22" height="26" patternUnits="userSpaceOnUse">
+      <rect width="22" height="26" fill="none"/><rect x="4" y="5" width="13" height="14" fill="#fffaf0" opacity=".85"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="500" fill="url(#sky)"/>
+  <!-- buildings -->
+  <g>
+    <rect x="80" y="90" width="260" height="260" fill="#e2d5b8"/><rect x="80" y="90" width="260" height="260" fill="url(#win)"/>
+    <rect x="360" y="40" width="200" height="310" fill="#d6c8a8"/><rect x="360" y="40" width="200" height="310" fill="url(#win)"/>
+    <rect x="590" y="120" width="300" height="230" fill="#1b2547"/><rect x="590" y="120" width="300" height="230" fill="url(#win)" opacity=".7"/>
+    <rect x="920" y="60" width="240" height="290" fill="#ebe1cb"/><rect x="920" y="60" width="240" height="290" fill="url(#win)"/>
+    <rect x="1190" y="20" width="320" height="330" fill="#e2d5b8"/><rect x="1190" y="20" width="320" height="330" fill="url(#win)"/>
+    <rect x="1240" y="0" width="80" height="30" fill="#cbbb97"/>
+  </g>
+  <!-- trees -->
+  <g>
+    <g fill="#cdbb94"><circle cx="40" cy="300" r="90"/><circle cx="200" cy="320" r="70"/><circle cx="520" cy="300" r="95"/><circle cx="830" cy="310" r="85"/><circle cx="1130" cy="300" r="95"/><circle cx="1450" cy="300" r="100"/></g>
+    <g fill="#b9a57c"><circle cx="120" cy="340" r="70"/><circle cx="420" cy="330" r="75"/><circle cx="700" cy="340" r="70"/><circle cx="990" cy="330" r="75"/><circle cx="1290" cy="340" r="80"/><circle cx="1580" cy="330" r="70"/></g>
+    <g fill="#2b3a66"><circle cx="300" cy="350" r="60"/><circle cx="620" cy="360" r="55"/><circle cx="910" cy="360" r="50"/><circle cx="1220" cy="360" r="55"/><circle cx="1520" cy="370" r="45"/></g>
+    <g fill="#e8772e" opacity=".95"><circle cx="560" cy="270" r="40"/><circle cx="1170" cy="265" r="45"/><circle cx="80" cy="260" r="40"/></g>
+  </g>
+  <!-- pond + boardwalk -->
+  <rect y="390" width="1600" height="110" fill="url(#water)"/>
+  <rect y="372" width="1600" height="22" fill="#121a35"/>
+  <g stroke="#121a35" stroke-width="6">
+    <path d="M0 360H1600"/>
+    <path d="M20 360v14M80 360v14M140 360v14M200 360v14M260 360v14M320 360v14M380 360v14M440 360v14M500 360v14M560 360v14M620 360v14M680 360v14M740 360v14M800 360v14M860 360v14M920 360v14M980 360v14M1040 360v14M1100 360v14M1160 360v14M1220 360v14M1280 360v14M1340 360v14M1400 360v14M1460 360v14M1520 360v14M1580 360v14"/>
+  </g>
+  <g fill="#fff" opacity=".55"><ellipse cx="300" cy="440" rx="120" ry="40"/><ellipse cx="1350" cy="450" rx="140" ry="40"/></g>
+</svg>

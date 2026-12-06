@@ -1,0 +1,16 @@
+<article class="detail">
+  {% if r.photo %}<img src="{{ url_for('main.uploaded_photo', name=r.photo) }}" alt="{{ _('Photo of {title}', title=r.title) }}">{% endif %}
+  <div>
+    <span class="tag {{ r.kind }}">{{ word(r.kind) }}</span>
+    <span class="tag status-{{ r.status }}">{{ word(r.status) }}</span>
+    <h1>{{ r.title }}</h1>
+    <dl class="info">
+      <dt>{{ _('Category') }}</dt><dd>{{ cat_label(r.category) }}</dd>
+      <dt>{{ _('Description') }}</dt><dd>{{ r.description or '—' }}</dd>
+      <dt>{{ _('Color') }}</dt><dd>{{ r.color or '—' }}</dd>
+      <dt>{{ _('Place') }}</dt><dd>{{ r.place or '—' }}</dd>
+      <dt>{{ _('Lost at') if r.kind=='lost' else _('Found at') }}</dt><dd>{{ r.event_time.replace('T',' ') if r.event_time else '—' }}</dd>
+      <dt>{{ _('Posted') }}</dt><dd>{{ r.created_at }}</dd>
+    </dl>
+  </div>
+</article>
