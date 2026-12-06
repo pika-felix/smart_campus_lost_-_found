@@ -295,8 +295,7 @@ This project was made as an open-source term project. Official documentation and
 
 ## 16. Image Credits
 
-- Banner photos: [source]
-- Login photo: [source]
+- Banner and login photos: downloaded from Pinterest. All rights belong to their original creators.
 - Photos uploaded by users are stored only on the server running the app.
 
 ---
