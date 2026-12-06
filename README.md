@@ -4,6 +4,8 @@ A smart campus lost and found system using text similarity to match lost and fou
 
 ### Lost something? Let the system find it for you.
 
+**Live Demo:** https://felix02.pythonanywhere.com
+
 ---
 
 ## 1. Motivation
@@ -69,6 +71,10 @@ So I made a web service where students post lost and found items, and the system
 ---
 
 ## 5. Installation
+
+### Online Version
+
+Open https://felix02.pythonanywhere.com in your browser. No installation needed.
 
 ### Local Installation
 
